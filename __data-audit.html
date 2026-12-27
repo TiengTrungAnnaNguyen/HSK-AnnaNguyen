@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Data audit</title></head>
+<body>
+<pre id="__AUDIT">running…</pre>
+<script src="assets/data/hsk1.js"></script>
+<script src="assets/data/hsk2.js"></script>
+<script src="assets/data/hsk3.js"></script>
+<script src="assets/data/hsk4.js"></script>
+<script src="assets/data/hsk5.js"></script>
+<script src="assets/data/hsk6.js"></script>
+<script src="assets/data/hsk7.js"></script>
+<script src="assets/data/hsk8.js"></script>
+<script src="assets/data/hsk9.js"></script>
+<script src="assets/js/core.js"></script>
+<script>
+(function () {
+  var out = [], fails = 0;
+  function log(s) { out.push(s); }
+  function fail(s) { fails++; out.push('FAIL: ' + s); }
+  function ok(cond, s) { if (!cond) fail(s); }
+
+  try {
+    var H = window.HSK, D = window.HSK_DATA || {};
+    var EXPECT_TOTAL = { 1: 55, 2: 55, 3: 55, 4: 58, 5: 59, 6: 59, 7: 54, 8: 56, 9: 56 };
+    var EXPECT_NEW = {
+      1: { listening3: 4, vocab3: 5, grammar3: 4 },
+      2: { listening3: 4, vocab3: 5, grammar3: 4 },
+      3: { listening3: 4, vocab3: 5, grammar3: 4 },
+      4: { vocab3: 4, grammar3: 4, reading3: 6 },
+      5: { vocab3: 4, reading3: 6, translation3: 4 },
+      6: { vocab3: 4, reading3: 6, translation3: 4 },
+      7: { vocab3: 4, reading3: 5, translation3: 4 },
+      8: { vocab3: 4, reading3: 6, translation3: 4 },
+      9: { vocab3: 4, reading3: 6, translation3: 4 }
+    };
+    var totalAll = 0, autoAll = 0, manualAll = 0, setCountAll = 0;
+    var newSets = 0, newQs = 0, variantSets = 0, variantQs = 0;
+    var seenAcross = {};
+
+    for (var lv = 1; lv <= 9; lv++) {
+      var d = D[String(lv)];
+      if (!d) { fail('missing HSK_DATA[' + lv + ']'); continue; }
+      var sets = d.sets || {};
+      var n = 0, auto = 0, manual = 0;
+      var seen = {};
+      var setInfo = [];
+      Object.keys(sets).forEach(function (sk) {
+        var qs = sets[sk].questions || [];
+        setCountAll++;
+        if (!H.SETS[sk]) fail('H.SETS missing key ' + sk);
+        if (sk !== 'full' && H.SET_ORDER.indexOf(sk) === -1) fail('SET_ORDER missing key ' + sk);
+        var isVariant = /2$|3$/.test(sk);
+        if (isVariant) { variantSets++; variantQs += qs.length; }
+        if (/3$/.test(sk)) { newSets++; newQs += qs.length; }
+        setInfo.push(sk + ':' + qs.length);
+        qs.forEach(function (q, i) {
+          n++;
+          if (q.m) manual++; else auto++;
+          var tag = 'L' + lv + '/' + sk + '#' + (i + 1);
+          ok(q.t, tag + ' missing t');
+          ok(H.TYPES[q.t], tag + ' unknown type ' + q.t);
+          var hasQ = q.q && String(q.q).trim();
+          if (!hasQ) fail(tag + ' missing q');
+          ok(q.e && String(q.e).trim().length > 0, tag + ' missing e');
+          if (String(q.e || '').indexOf('undefined') >= 0) fail(tag + ' e contains undefined');
+          if (q.t === 'listen') {
+            ok(q.a && String(q.a).trim(), tag + ' listen missing a');
+            ok(seen['A:' + q.a] === undefined, tag + ' duplicate audio text in level: ' + q.a);
+            seen['A:' + q.a] = tag;
+          } else if (q.t === 'reading') {
+            ok(q.p, tag + ' reading missing p');
+            if (q.p && q.p.charAt(0) === '@') {
+              var ref = (d.passages || {})[q.p.slice(1)];
+              ok(ref && ref.zh && ref.zh.trim(), tag + ' missing passage ' + q.p);
+            }
+          }
+          if (!q.m) {
+            ok(Array.isArray(q.o) && q.o.length >= 2, tag + ' missing/too few options');
+            var opts = q.o || [];
+            ok(typeof q.k === 'number' && q.k >= 0 && q.k < opts.length, tag + ' bad k=' + q.k + ' (len ' + opts.length + ')');
+            var uniq = {};
+            opts.forEach(function (o, j) {
+              var key = String(o).replace(/\s+/g, ' ').trim();
+              if (!key) fail(tag + ' empty option #' + j);
+              if (uniq[key] !== undefined) fail(tag + ' duplicate option "' + key + '"');
+              uniq[key] = j;
+              if (/undefined|null/.test(key)) fail(tag + ' option contains undefined/null: ' + key);
+            });
+            if (q.t !== 'listen') {
+              var qkey = String(q.q || '').replace(/\s+/g, ' ').trim();
+              if (seen['Q:' + qkey] !== undefined) fail(tag + ' duplicate question in level (also ' + seen['Q:' + qkey] + '): ' + qkey.slice(0, 50));
+              seen['Q:' + qkey] = tag;
+            } else if (q.a) {
+              // already checked audio dup
+            }
+          } else {
+            ok(q.sample && String(q.sample).trim(), tag + ' manual missing sample');
+          }
+        });
+      });
+      var expectNew = EXPECT_NEW[lv];
+      Object.keys(expectNew).forEach(function (sk) {
+        if (!sets[sk]) { fail('L' + lv + ' missing new set ' + sk); return; }
+        ok((sets[sk].questions || []).length === expectNew[sk], 'L' + lv + ' ' + sk + ' expected ' + expectNew[sk] + ', got ' + (sets[sk].questions || []).length);
+        (sets[sk].questions || []).forEach(function (q, i) {
+          if (!q.m) ok(q.k === 0, 'L' + lv + '/' + sk + '#' + (i + 1) + ' new question k should be 0, got ' + q.k);
+        });
+      });
+      ok(n === EXPECT_TOTAL[lv], 'L' + lv + ' total expected ' + EXPECT_TOTAL[lv] + ', got ' + n);
+      var fullAuto = H.buildFull(lv);
+      var manualW = H.questionsFor(lv, 'writing').filter(function (q) { return q.m; });
+      var fullExpected = fullAuto.length + manualW.length;
+      var fullActual = sets.full ? sets.full.questions.length : 0;
+      ok(fullActual === fullExpected, 'L' + lv + ' full count expected ' + fullExpected + ', got ' + fullActual);
+      var fullText = JSON.stringify(sets.full ? sets.full.questions : []);
+      ok(JSON.stringify(H.buildFull(lv)) === JSON.stringify((sets.full ? sets.full.questions : []).slice(0, fullAuto.length)), 'L' + lv + ' full auto block differs from buildFull');
+      // full must not include any variant question object references
+      (sets.full ? sets.full.questions : []).forEach(function (fq) {
+        Object.keys(sets).forEach(function (sk) {
+          if (/2$|3$/.test(sk)) {
+            (sets[sk].questions || []).forEach(function (vq) {
+              if (vq === fq) fail('L' + lv + ' full contains variant question from ' + sk);
+            });
+          }
+        });
+      });
+      // cross-level duplicates for non-listen, non-reading
+      Object.keys(sets).forEach(function (sk) {
+        (sets[sk].questions || []).forEach(function (q, i) {
+          if (q.m || q.t === 'listen' || q.t === 'reading' || q.t === 'translation') return;
+          // allow shared stem only if options differ? flag identical question+options
+          var key = (q.q || '').replace(/\s+/g, ' ').trim() + '||' + (q.o || []).join('|');
+          if (seenAcross[key]) fail('Cross-level duplicate question L' + lv + '/' + sk + '#' + (i + 1) + ' same as ' + seenAcross[key]);
+          seenAcross[key] = 'L' + lv + '/' + sk + '#' + (i + 1);
+        });
+      });
+      totalAll += n; autoAll += auto; manualAll += manual;
+      log('HSK ' + lv + ': total=' + n + ' (auto=' + auto + ', manual=' + manual + ') sets=' + setInfo.join(', '));
+    }
+    log('---');
+    log('TOTAL questions=' + totalAll + ' auto=' + autoAll + ' manual=' + manualAll + ' sets=' + setCountAll);
+    log('NEW (Đề 3) sets=' + newSets + ' questions=' + newQs + ' (expect 27 sets / 122 câu)');
+    log('ALL variant (*2,*3) sets=' + variantSets + ' questions=' + variantQs);
+    log('SET_ORDER=' + H.SET_ORDER.join(','));
+    log('totalQuestions()=' + H.totalQuestions() + ' countLevel(1)=' + H.countLevel(1) + ' countLevel(9)=' + H.countLevel(9));
+    ok(newSets === 27, 'new set count expected 27 got ' + newSets);
+    ok(newQs === 122, 'new question count expected 122 got ' + newQs);
+    ok(variantSets === 54, 'variant set count expected 54 got ' + variantSets);
+    ok(variantQs === 244, 'variant question count expected 244 got ' + variantQs);
+    ok(totalAll === 507, 'grand total expected 507 got ' + totalAll);
+    ok(H.totalQuestions() === 507, 'H.totalQuestions() expected 507 got ' + H.totalQuestions());
+    log('---');
+    log(fails ? ('RESULT: FAIL (' + fails + ' lỗi)') : 'RESULT: PASS (0 lỗi dữ liệu)');
+  } catch (e) {
+    log('EXCEPTION: ' + (e && e.stack || e));
+  }
+  document.getElementById('__AUDIT').textContent = out.join('\n');
+})();
+</script>
+</body></html>

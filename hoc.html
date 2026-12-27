@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học HSK+ (HSK 3.0) — Tiếng Trung AnnaNguyen</title>
+<meta name="description" content="Học tiếng Trung theo chuẩn HSK 3.0 với menu chọn mục dễ thao tác: lộ trình 3 bậc – 9 cấp, 19 bài học có giải thích, kiểm tra trình độ 24 câu 7 dạng (ngân hàng 48 câu, 2 đề A/B), ôn tập từ vựng SRS và thi thử HSK 1–9. Miễn phí, học offline.">
+<meta name="theme-color" content="#b4232a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4232a'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E6%B1%89%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/learn.css">
+</head>
+<body class="learn-body">
+<header id="site-header"></header>
+
+<main class="learn-main">
+  <!-- ============ HERO ============ -->
+  <section class="learn-hero">
+    <div class="container">
+      <div class="learn-hero-grid">
+        <div>
+          <div class="eyebrow">Học HSK+ · Chuẩn HSK 3.0</div>
+          <h1>Học tiếng Trung bài bản, <span style="color:var(--brand)">từ con số 0 đến HSK 9.</span></h1>
+          <p class="learn-hero-sub">
+            Không chỉ là kho đề thi thử. Đây là <strong>học phần có hướng dẫn</strong>: mỗi bài có giải thích ngữ pháp bằng tiếng Việt,
+            ví dụ có pinyin màu thanh điệu, mẹo nhớ chữ Hán, hội thoại và bài tập chấm điểm ngay — kèm phương pháp học khoa học.
+          </p>
+          <div class="learn-cta-row">
+            <a class="btn btn-primary btn-lg" href="bai-hoc.html?bai=1-0">Bắt đầu từ bài đầu tiên <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost btn-lg" href="#placement">Kiểm tra trình độ</a>
+            <a class="btn btn-ghost btn-lg" href="#menu">Chọn mục học</a>
+          </div>
+          <div class="learn-hero-stats">
+            <div><b id="stat-lessons">—</b><span>Bài học có hướng dẫn</span></div>
+            <div><b id="stat-words">—</b><span>Từ vựng kèm ví dụ &amp; mẹo nhớ</span></div>
+            <div><b id="stat-exercises">—</b><span>Câu bài tập có giải thích</span></div>
+            <div><b id="stat-done">0%</b><span>Tiến độ của bạn</span></div>
+          </div>
+        </div>
+        <aside class="learn-hero-card" aria-label="Ví dụ bài học">
+          <span class="learn-chip brand hc-tag">HSK 1 · Bài 1</span>
+          <div class="hc-zh zh">你好！</div>
+          <div class="hc-py" id="hero-greet-py">Nǐ hǎo!</div>
+          <p>“Xin chào!” — 你 (nǐ: bạn) + 好 (hǎo: tốt, khỏe). Ghép hai chữ thân thiện nhất để mở đầu mọi cuộc trò chuyện.</p>
+          <div class="tone-legend" aria-label="Chú giải thanh điệu">
+            <span class="lg"><span class="dot t1"></span>Thanh 1</span>
+            <span class="lg"><span class="dot t2"></span>Thanh 2</span>
+            <span class="lg"><span class="dot t3"></span>Thanh 3</span>
+            <span class="lg"><span class="dot t4"></span>Thanh 4</span>
+            <span class="lg"><span class="dot t0"></span>Nhẹ</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU HỌC TẬP ============ -->
+  <section class="learn-hub" id="menu" aria-labelledby="learn-menu-title">
+    <div class="container">
+      <div class="learn-hub-head">
+        <div class="eyebrow">Menu học tập</div>
+        <h2 id="learn-menu-title">Hôm nay bạn muốn học gì?</h2>
+        <p>Chọn một ô để mở ngay bên dưới. Các ô có mũi tên <span aria-hidden="true">↗</span> sẽ mở trang Ôn tập, Phương pháp hoặc kho Thi thử.</p>
+      </div>
+      <nav class="learn-menu" id="learn-menu" aria-label="Menu học HSK+">
+        <button type="button" class="lm-tile" data-panel="overview" aria-pressed="true" style="--tile:var(--blue)">
+          <span class="lm-ico zh" aria-hidden="true">概</span>
+          <span class="lm-body"><b>Tổng quan</b><span>Tiếp tục học &amp; tiến độ</span></span>
+          <span class="lm-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="lm-tile" data-panel="roadmap" aria-pressed="false" style="--tile:var(--gold)">
+          <span class="lm-ico zh" aria-hidden="true">路</span>
+          <span class="lm-body"><b>Lộ trình HSK 3.0</b><span>3 bậc · 9 cấp · mốc từ vựng</span></span>
+          <span class="lm-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="lm-tile" data-panel="library" aria-pressed="false" style="--tile:var(--green)">
+          <span class="lm-ico zh" aria-hidden="true">书</span>
+          <span class="lm-body"><b>Thư viện bài học</b><span id="menu-lesson-count">19 bài</span></span>
+          <span class="lm-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="lm-tile lm-tile-primary" data-panel="placement" aria-pressed="false" style="--tile:var(--brand)">
+          <span class="lm-ico zh" aria-hidden="true">测</span>
+          <span class="lm-body"><b>Kiểm tra trình độ</b><span id="menu-placement-count">24 câu · 7 dạng · 2 đề</span></span>
+          <span class="lm-badge">Mới</span>
+        </button>
+        <a class="lm-tile lm-link" href="luyen-tap.html" style="--tile:var(--blue)">
+          <span class="lm-ico zh" aria-hidden="true">复</span>
+          <span class="lm-body"><b>Ôn tập từ vựng</b><span>Flashcard SRS · 7 hộp</span></span>
+          <span class="lm-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="lm-tile lm-link" href="phuong-phap.html" style="--tile:var(--green)">
+          <span class="lm-ico zh" aria-hidden="true">法</span>
+          <span class="lm-body"><b>Phương pháp học</b><span>Cẩm nang 11 mục</span></span>
+          <span class="lm-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="lm-tile lm-link" href="index.html#levels" style="--tile:var(--brand)">
+          <span class="lm-ico zh" aria-hidden="true">考</span>
+          <span class="lm-body"><b>Thi thử HSK</b><span>HSK 1–9 · 9 cấp độ</span></span>
+          <span class="lm-arrow" aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="lm-tile" data-panel="guide" aria-pressed="false" style="--tile:var(--gold)">
+          <span class="lm-ico zh" aria-hidden="true">导</span>
+          <span class="lm-body"><b>Cách học ở đây</b><span>6 nguyên tắc · 5 bước</span></span>
+          <span class="lm-arrow" aria-hidden="true">→</span>
+        </button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ WORKSPACE / PANELS ============ -->
+  <div class="learn-workspace">
+    <div class="container">
+
+      <!-- OVERVIEW -->
+      <section class="learn-panel" id="overview" data-panel="overview" aria-labelledby="overview-title">
+        <div class="learn-section-head">
+          <div class="eyebrow">Tổng quan</div>
+          <h2 id="overview-title">Lộ trình học của bạn</h2>
+          <p>Chọn một mục trong menu phía trên để bắt đầu. Tiến độ học, kết quả kiểm tra và lịch sử ôn tập đều được lưu tự động trên máy bạn.</p>
+        </div>
+        <div class="overview-grid">
+          <div class="learn-card overview-card" id="overview-continue"></div>
+          <div class="learn-card overview-card" id="overview-placement"></div>
+        </div>
+        <h3 class="overview-groups-title">Theo nhóm cấp độ <span class="muted">· bấm để xem chi tiết trong lộ trình</span></h3>
+        <div class="overview-groups" id="overview-groups"></div>
+      </section>
+
+      <!-- ROADMAP -->
+      <section class="learn-panel" id="roadmap" data-panel="roadmap" hidden aria-labelledby="roadmap-title">
+        <div class="learn-panel-bar">
+          <button type="button" class="learn-back-btn" data-back-menu>← Chọn mục khác</button>
+          <span class="learn-panel-crumb">Lộ trình HSK 3.0</span>
+        </div>
+        <div class="learn-section-head">
+          <div class="eyebrow">Lộ trình HSK 3.0</div>
+          <h2 id="roadmap-title">3 bậc – 9 cấp: bạn đang ở đâu?</h2>
+          <p>Bấm vào từng cấp để xem mô tả năng lực, số từ cần học và cấu trúc bài thi. Thanh màu là tiến độ học phần của bạn ở cấp đó.</p>
+        </div>
+        <div class="level-road" id="level-road" role="tablist" aria-label="Chọn cấp độ HSK"></div>
+        <div id="level-detail" aria-live="polite"></div>
+        <p class="caveat">
+          <strong>Phân biệt hai chuẩn:</strong> số liệu ở đây theo <em>Đề cương thi HSK 3.0</em> (công bố 11/2025, áp dụng từ 07/2026, kỳ thi chính thức đầu tiên 13/12/2026):
+          9 cấp, chia 3 bậc; HSK 1–2 dùng chung 100 chữ viết tay; HSK 3–6 có phần Nói riêng; HSK 7–9 thi chung một đề, xếp cấp theo điểm.
+          Chuẩn <em>GF 0025-2021</em> trước đó (6 cấp + HSK 7–9) quy định vốn từ 500 / 1.272 / 2.245 / 3.245 / 4.316 / 5.456 / 11.092 từ — khác với số liệu đang dùng.
+        </p>
+      </section>
+
+      <!-- LIBRARY -->
+      <section class="learn-panel" id="library" data-panel="library" hidden aria-labelledby="library-title">
+        <div class="learn-panel-bar">
+          <button type="button" class="learn-back-btn" data-back-menu>← Chọn mục khác</button>
+          <span class="learn-panel-crumb">Thư viện bài học</span>
+        </div>
+        <div class="learn-section-head">
+          <div class="eyebrow">Thư viện bài học</div>
+          <h2 id="library-title">Chọn bài để bắt đầu</h2>
+          <p>Lộ trình rút gọn nhưng đủ các mốc chính từ nhập môn đến HSK 7–9. Học lần lượt theo cấp, hoặc lọc nhanh theo cấp độ bạn cần.</p>
+        </div>
+        <div class="learn-filter-row" id="library-filter" role="group" aria-label="Lọc bài theo cấp độ"></div>
+        <div class="lesson-cards" id="lesson-cards"></div>
+      </section>
+
+      <!-- PLACEMENT -->
+      <section class="learn-panel" id="placement" data-panel="placement" hidden aria-labelledby="placement-title">
+        <div class="learn-panel-bar">
+          <button type="button" class="learn-back-btn" data-back-menu>← Chọn mục khác</button>
+          <span class="learn-panel-crumb">Kiểm tra trình độ</span>
+        </div>
+        <div class="learn-section-head">
+          <div class="eyebrow">Kiểm tra đầu vào</div>
+          <h2 id="placement-title">Chưa biết nên bắt đầu từ đâu?</h2>
+          <p>Ngân hàng 48 câu chia làm 2 đề A/B; mỗi lượt làm 24 câu, chia 4 dải từ HSK 1–2 đến HSK 7–9, gồm 7 dạng câu: trắc nghiệm, gõ pinyin, điền từ, sắp xếp câu, chọn nhiều đáp án, phát hiện lỗi ngữ pháp và đọc hiểu. Kết quả chỉ để gợi ý điểm bắt đầu — bạn luôn có thể học lại từ bài đầu.</p>
+        </div>
+        <div class="learn-card placement" id="placement-box"></div>
+      </section>
+
+      <!-- GUIDE: WHY + HOW -->
+      <section class="learn-panel" id="guide" data-panel="guide" hidden aria-labelledby="guide-title">
+        <div class="learn-panel-bar">
+          <button type="button" class="learn-back-btn" data-back-menu>← Chọn mục khác</button>
+          <span class="learn-panel-crumb">Cách học ở đây</span>
+        </div>
+        <h2 class="sr-only" id="guide-title">Cách học ở đây</h2>
+
+        <section class="guide-block" id="why" aria-labelledby="why-title">
+          <div class="learn-section-head">
+            <div class="eyebrow">Cách học ở đây</div>
+            <h2 id="why-title">Hiểu sâu – nhớ lâu – dùng được</h2>
+            <p>Sáu nguyên tắc thiết kế học phần, dựa trên cách não ghi nhớ ngôn ngữ thay vì học vẹt.</p>
+          </div>
+          <div class="learn-why">
+            <div class="learn-card"><h3><span class="ico zh">解</span>Giải thích rõ bằng tiếng Việt</h3><p>Mỗi mẫu ngữ pháp có công thức, khi nào dùng, ví dụ có pinyin và bản dịch, kèm lỗi người Việt hay mắc.</p></div>
+            <div class="learn-card"><h3><span class="ico zh">调</span>Pinyin tô màu thanh điệu</h3><p>Thanh 1 xanh dương, thanh 2 xanh lá, thanh 3 vàng, thanh 4 đỏ, thanh nhẹ xám — nhìn là thấy ngay âm điệu.</p></div>
+            <div class="learn-card"><h3><span class="ico zh">记</span>Mẹo nhớ chữ Hán</h3><p>Chiết tự, câu chuyện chữ, so sánh cặp dễ nhầm. Nhớ chữ bằng hình ảnh và lý do thay vì nét bút khô khan.</p></div>
+            <div class="learn-card"><h3><span class="ico zh">练</span>Bài tập chấm ngay</h3><p>Trắc nghiệm, nghe chọn đáp án, điền từ, gõ pinyin, sắp xếp câu. Đúng/sai tức thì kèm giải thích, làm lại câu sai.</p></div>
+            <div class="learn-card"><h3><span class="ico zh">复</span>Ôn tập giãn cách (SRS)</h3><p>Flashcard tự lên lịch theo hộp ghi nhớ: 10 phút → 1 → 3 → 7 → 15 → 30 → 60 ngày. Từ nào hay quên sẽ xuất hiện lại sớm.</p></div>
+            <div class="learn-card"><h3><span class="ico zh">路</span>Lộ trình HSK 3.0</h3><p>Bám khung 3 bậc – 9 cấp của chuẩn HSK 3.0: biết mỗi cấp cần bao nhiêu từ, chữ, ngữ pháp và đề thi gồm những gì.</p></div>
+          </div>
+        </section>
+
+        <hr class="learn-divider">
+
+        <section class="guide-block" id="how" aria-labelledby="how-title">
+          <div class="learn-section-head">
+            <div class="eyebrow">Học một bài hiệu quả</div>
+            <h2 id="how-title">5 bước cho mỗi bài học</h2>
+            <p>Mỗi bài được thiết kế theo đúng thứ tự này — chỉ cần làm theo, không cần tự soạn giáo án.</p>
+          </div>
+          <div class="learn-steps">
+            <div class="learn-step"><h4>Đọc mục tiêu &amp; hướng dẫn</h4><p>Biết bài này học gì, vì sao quan trọng, nắm khung lý thuyết trong 3–5 phút.</p></div>
+            <div class="learn-step"><h4>Nhớ mẹo &amp; chiết tự</h4><p>Đọc mẹo nhớ chữ, câu chuyện chữ Hán. Hình ảnh giúp nhớ lâu hơn định nghĩa.</p></div>
+            <div class="learn-step"><h4>Học từ vựng + nghe</h4><p>Bấm loa để nghe phát âm từng từ và ví dụ. Nhẩm theo to 2–3 lần.</p></div>
+            <div class="learn-step"><h4>Ngữ pháp &amp; hội thoại</h4><p>Đọc công thức, ví dụ, lỗi hay gặp; đọc to hội thoại theo vai để quen ngữ cảnh.</p></div>
+            <div class="learn-step"><h4>Làm bài tập chấm điểm</h4><p>Trả lời từng câu, xem giải thích, làm lại câu sai. Đạt từ 70% là bài được đánh dấu hoàn thành.</p></div>
+          </div>
+          <div class="learn-cta-band" style="margin-top:18px">
+            <div>
+              <h3>Sẵn sàng? Bắt đầu ngay.</h3>
+              <p>Học 20–30 phút mỗi ngày, ôn flashcard theo lịch SRS — tiến độ tự lưu trên máy bạn.</p>
+            </div>
+            <div class="learn-cta-row" style="margin:0">
+              <a class="btn btn-primary" href="bai-hoc.html?bai=1-0">Học bài 1</a>
+              <a class="btn btn-ghost" href="luyen-tap.html">Ôn từ vựng</a>
+              <a class="btn btn-ghost" href="phuong-phap.html">Đọc phương pháp</a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/learn-core.js"></script>
+<script src="assets/data/lessons/1-0.js"></script>
+<script src="assets/data/lessons/1-1.js"></script>
+<script src="assets/data/lessons/1-2.js"></script>
+<script src="assets/data/lessons/1-3.js"></script>
+<script src="assets/data/lessons/1-4.js"></script>
+<script src="assets/data/lessons/1-5.js"></script>
+<script src="assets/data/lessons/1-6.js"></script>
+<script src="assets/data/lessons/1-7.js"></script>
+<script src="assets/data/lessons/1-8.js"></script>
+<script src="assets/data/lessons/2-1.js"></script>
+<script src="assets/data/lessons/2-2.js"></script>
+<script src="assets/data/lessons/2-3.js"></script>
+<script src="assets/data/lessons/3-1.js"></script>
+<script src="assets/data/lessons/3-2.js"></script>
+<script src="assets/data/lessons/3-3.js"></script>
+<script src="assets/data/lessons/4-1.js"></script>
+<script src="assets/data/lessons/5-1.js"></script>
+<script src="assets/data/lessons/6-1.js"></script>
+<script src="assets/data/lessons/7-1.js"></script>
+<script src="assets/js/learn-home.js"></script>
+</body>
+</html>
